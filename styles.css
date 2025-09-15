@@ -1,0 +1,118 @@
+:root{
+  --bg:#0a0a0b; --text:#f0f0f2; --muted:#a8a8b0; --card:#16161a; --accent:#6366f1; --accent-2:#06b6d4; --border:#2a2a2f;
+  --shadow: 0 20px 40px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.3);
+  --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+:root.light{ 
+  --bg:#fafbfc; --text:#0f172a; --muted:#64748b; --card:#ffffff; --accent:#4f46e5; --accent-2:#0891b2; --border:#e2e8f0; 
+  --shadow: 0 10px 25px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.04);
+  --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji"; color:var(--text); 
+  background: 
+    radial-gradient(1200px 800px at 10% -10%, rgba(99,102,241,.08), transparent 50%), 
+    radial-gradient(1000px 700px at 120% 10%, rgba(6,182,212,.06), transparent 40%),
+    var(--bg);
+  line-height: 1.6;
+}
+
+.site-header{
+  position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:16px 28px; backdrop-filter:saturate(180%) blur(10px); background:linear-gradient(to bottom, rgba(10,10,11,.75), rgba(10,10,11,.2) 60%, transparent);
+}
+.brand{font-weight:600; letter-spacing:.2px; color:var(--text); text-decoration:none}
+.nav{display:flex; gap:18px; align-items:center}
+.nav a{color:var(--muted); text-decoration:none; font-size:14px}
+.nav a:hover{color:var(--text)}
+.theme-toggle{width:42px; height:28px; border-radius:20px; border:1px solid var(--border); background:var(--card); display:flex; align-items:center; justify-content:space-between; padding:0 6px; cursor:pointer; position:relative}
+.theme-toggle .sun, .theme-toggle .moon{width:14px; height:14px; border-radius:50%; background:var(--accent); transition:transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s}
+.theme-toggle .moon{background:var(--accent-2)}
+
+.section{padding:72px 28px; max-width:1120px; margin:0 auto}
+.section + .section{border-top:1px solid color-mix(in oklab, var(--border) 92%, transparent);}
+.section-head{display:flex; align-items:baseline; justify-content:space-between; gap:18px; margin-bottom:14px}
+.section-head h2{font-size:28px; margin:0; font-family:"Playfair Display", serif; letter-spacing:.2px}
+.section-head p{margin:0; color:var(--muted)}
+
+.display{font-family:"Playfair Display", serif; font-weight:600; font-size:clamp(42px, 5vw, 64px); line-height:1.1; margin:0 0 20px 0; background: linear-gradient(135deg, var(--text) 0%, var(--muted) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;}
+.lede{color:var(--muted); font-size:18px; max-width:64ch}
+.cta-group{display:flex; gap:12px; margin:24px 0}
+.btn{display:inline-flex; align-items:center; justify-content:center; height:48px; padding:0 24px; border-radius:16px; border:1px solid var(--border); color:var(--text); text-decoration:none; font-weight: 500; transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); position: relative; overflow: hidden;}
+.btn:hover{transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.2);}
+.btn.primary{background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; border-color: transparent; box-shadow: 0 4px 15px rgba(99,102,241,.3);}
+.btn.primary:hover{box-shadow: 0 8px 25px rgba(99,102,241,.4);}
+.btn.ghost{background:transparent}
+
+.hero{display:grid; grid-template-columns: 1.1fr 1.3fr; gap:48px; align-items:center; min-height:66vh}
+.hero-media{position:relative}
+.portrait{width:100%; aspect-ratio:4/5; border-radius:24px; background:
+  radial-gradient(130% 100% at 10% 10%, rgba(124,110,246,.25), transparent 60%),
+  radial-gradient(100% 100% at 90% 10%, rgba(25,184,162,.22), transparent 50%),
+  linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0)),
+  url(assets/images/placeholder.jpg) center/cover; border:1px solid var(--border); box-shadow:var(--shadow); filter:saturate(1.05) contrast(1.02)}
+.hero-copy .meta{display:flex; gap:16px; flex-wrap:wrap; margin-top:12px}
+.hero-copy .meta a, .hero-copy .meta span{color:var(--muted); font-size:14px}
+
+.grid{display:grid; gap:18px}
+.work-grid{grid-template-columns:repeat(12, 1fr)}
+.work-card{grid-column: span 6; background: var(--card); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); position: relative;}
+.work-card::before{content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(99,102,241,0.05), rgba(6,182,212,0.05)); opacity: 0; transition: opacity 0.3s ease; border-radius: 20px;}
+.work-card:hover::before{opacity: 1;}
+.work-card:hover{transform: translateY(-8px) scale(1.02); box-shadow: 0 25px 50px rgba(0,0,0,.5), 0 8px 16px rgba(0,0,0,.3);}
+.work-card{transform-style: preserve-3d; perspective: 1000px}
+.work-card:hover .media{transform: translateZ(12px)}
+.work-card .media{transition: transform .5s cubic-bezier(.2,.8,.2,1)}
+.work-card .media{aspect-ratio: 16/10; position: relative; overflow: hidden; background: var(--card);}
+.work-card .media::before{content: ""; position: absolute; inset: 0; background: var(--gradient-1); opacity: 0.1; transition: opacity 0.3s ease;}
+.work-card:nth-child(2) .media::before{background: var(--gradient-2);}
+.work-card:nth-child(3) .media::before{background: var(--gradient-3);}
+.work-card:nth-child(4) .media::before{background: var(--gradient-4);}
+.work-card:hover .media::before{opacity: 0.2;}
+.work-card .media::after{content: "🎨"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 48px; opacity: 0.3; animation: float 3s ease-in-out infinite;}
+@keyframes float{0%, 100%{transform: translate(-50%, -50%) translateY(0px);} 50%{transform: translate(-50%, -50%) translateY(-10px);}}
+.work-card .body{padding: 20px; position: relative; z-index: 1;}
+.work-card h3{margin:0 0 8px 0; font-size:18px; font-weight: 600; color: var(--text);}
+.work-card p{margin:0; color:var(--muted); font-size:14px; line-height: 1.5;}
+
+.timeline{display:grid; gap:16px}
+.card{background:linear-gradient(180deg, color-mix(in oklab, var(--card) 96%, transparent), var(--card)); border:1px solid var(--border); border-radius:16px; padding:18px; box-shadow:var(--shadow)}
+.card header{display:flex; justify-content:space-between; gap:12px; align-items:baseline}
+.card h3{margin:0; font-size:18px}
+.card .time{color:var(--muted); font-size:14px}
+
+.skill-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:12px}
+.skill-grid > div{background:linear-gradient(180deg, color-mix(in oklab, var(--card) 96%, transparent), var(--card)); border:1px solid var(--border); border-radius:14px; padding:14px; box-shadow:var(--shadow)}
+.list{margin:0; padding-left:18px; color:var(--muted)}
+
+.contact{display:grid; gap:12px}
+.contact .row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.contact input, .contact textarea{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px 18px; color:var(--text); font:inherit; transition: all 0.3s ease;}
+.contact input:focus, .contact textarea:focus{border-color: var(--accent); box-shadow: 0 0 0 3px rgba(99,102,241,.1);}
+.contact input:focus, .contact textarea:focus{outline:2px solid color-mix(in oklab, var(--accent) 55%, transparent)}
+
+.site-footer{display:flex; justify-content:space-between; align-items:center; padding:28px; border-top:1px solid var(--border); color:var(--muted)}
+
+.reveal{opacity:0; transform:translateY(12px); transition:opacity .6s ease, transform .6s ease}
+.reveal.visible{opacity:1; transform:none}
+
+/* animated gradient background sweep */
+.work-card .media{background-size: 200% 200%}
+.work-card .media::before{animation: gradientShift 8s ease infinite}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+@media (max-width: 960px){
+  .hero{grid-template-columns:1fr; gap:28px}
+  .display{font-size:44px}
+  .work-card{grid-column: span 12}
+  .skill-grid{grid-template-columns:1fr}
+  .contact .row{grid-template-columns:1fr}
+  #contact > div:first-of-type{grid-template-columns: 1fr !important; gap: 32px !important;}
+}
